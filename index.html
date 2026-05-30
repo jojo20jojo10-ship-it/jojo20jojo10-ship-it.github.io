@@ -852,7 +852,7 @@
                         طري ومشرب مليح، يجيبلك ذكرى العيد في كل قضمة.
                     </p>
                     <div class="price-tag">800 دج / الكيلو</div>
-                    <button class="order-btn" style="margin-top: 1rem;">اطلب الآن</button>
+                    <button class="order-btn" style="margin-top: 1rem;" onclick="scrollToSection('contact')">اطلب الآن</button>
                 </div>
             </div>
             
@@ -866,7 +866,7 @@
                         كل قضمة فيها قرمشة ونكهة ما تتعوضش.
                     </p>
                     <div class="price-tag">1200 دج / الكيلو</div>
-                    <button class="order-btn" style="margin-top: 1rem;">اطلب الآن</button>
+                    <button class="order-btn" style="margin-top: 1rem;" onclick="scrollToSection('contact')">اطلب الآن</button>
                 </div>
             </div>
             
@@ -880,7 +880,7 @@
                         نكهة الطفولة وذكرى العيد مع العائلة.
                     </p>
                     <div class="price-tag">600 دج / الكيلو</div>
-                    <button class="order-btn" style="margin-top: 1rem;">اطلب الآن</button>
+                    <button class="order-btn" style="margin-top: 1rem;" onclick="scrollToSection('contact')">اطلب الآن</button>
                 </div>
             </div>
             
@@ -894,7 +894,7 @@
                         تذوب في الفم وتخلي الذوق يبقى مدة طويلة.
                     </p>
                     <div class="price-tag">1000 دج / الكيلو</div>
-                    <button class="order-btn" style="margin-top: 1rem;">اطلب الآن</button>
+                    <button class="order-btn" style="margin-top: 1rem;" onclick="scrollToSection('contact')">اطلب الآن</button>
                 </div>
             </div>
             
@@ -908,7 +908,7 @@
                         مناسبة للضيافة والمناسبات الكبار.
                     </p>
                     <div class="price-tag">1500 دج / الكيلو</div>
-                    <button class="order-btn" style="margin-top: 1rem;">اطلب الآن</button>
+                    <button class="order-btn" style="margin-top: 1rem;" onclick="scrollToSection('contact')">اطلب الآن</button>
                 </div>
             </div>
             
@@ -922,7 +922,7 @@
                         تغليف ملكي مناسب للأعراس والمناسبات الخاصة.
                     </p>
                     <div class="price-tag">3500 دج / الصندوق</div>
-                    <button class="order-btn" style="margin-top: 1rem;">اطلب الآن</button>
+                    <button class="order-btn" style="margin-top: 1rem;" onclick="scrollToSection('contact')">اطلب الآن</button>
                 </div>
             </div>
         </div>
@@ -948,7 +948,7 @@
                     <div class="contact-item-icon">📍</div>
                     <div>
                         <strong>العنوان</strong>
-                        <p>حي القصبة، الجزائر العاصمة</p>
+                        <p>حي القصبة, الجزائر العاصمة</p>
                     </div>
                 </div>
                 
@@ -981,27 +981,27 @@
                 <h3 style="font-family: 'Amiri', serif; color: var(--emerald); margin-bottom: 1.5rem; font-size: 1.8rem;">
                     أرسل رسالة
                 </h3>
-                <form onsubmit="handleSubmit(event)">
+                <form action="https://formspree.io/f/xreddnzn" method="POST">
                     <div class="form-group">
                         <label>الاسم واللقب</label>
-                        <input type="text" placeholder="اكتب اسمك هنا..." required>
+                        <input type="text" name="name" placeholder="اكتب اسمك هنا..." required>
                     </div>
                     <div class="form-group">
                         <label>رقم الهاتف</label>
-                        <input type="tel" placeholder="05XX XX XX XX" required>
+                        <input type="tel" name="phone" placeholder="05XX XX XX XX" required>
                     </div>
                     <div class="form-group">
                         <label>نوع الطلب</label>
-                        <select>
-                            <option>طلب عادي</option>
-                            <option>طلب خاص (أعراس/مناسبات)</option>
-                            <option>استفسار</option>
-                            <option>شكوى</option>
+                        <select name="order_type">
+                            <option value="طلب عادي">طلب عادي</option>
+                            <option value="طلب خاص (أعراس/مناسبات)">طلب خاص (أعراس/مناسبات)</option>
+                            <option value="استفسار">استفسار</option>
+                            <option value="شكوى">شكوى</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>الرسالة</label>
-                        <textarea rows="4" placeholder="اكتب لنا اللي حاب..."></textarea>
+                        <textarea name="message" rows="4" placeholder="اكتب لنا اللي حاب..."></textarea>
                     </div>
                     <button type="submit" class="btn-primary" style="width: 100%;">
                         إرسال الرسالة 📨
@@ -1194,12 +1194,6 @@
         // ====== وظائف المساعدة ======
         const scrollToSection = (id) => {
             document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
-        };
-
-        const handleSubmit = (e) => {
-            e.preventDefault();
-            alert('شكرا ليك! رسالتك وصلتنا، نجاوبوك في أقرب وقت إن شاء الله 🇩🇿');
-            e.target.reset();
         };
 
         // ====== شريط التنقل الذكي ======
